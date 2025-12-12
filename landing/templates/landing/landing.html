@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Landing</title>
+</head>
+
+<body>
+    <div class="container p-8">
+        {% if name == "Josafat" %}
+            <p class="text-xl text-blue-400">Hola profe {{ name | upper }} !</p>
+        {% else %}
+            <p class="text-xl text-blue-400">Hola invitado {{ name | upper }}</p>
+        {% endif %}
+        <h1 class="text-3xl font-bold">Hola {{ name | upper }} desde template</h1>
+        <p class="text-xl">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+        <p class="text-xl text-blue-400">Tienes {{ age }} años</p>
+        <p class="text-xl text-blue-400">Hoy es {{ today | date:"d/m/Y" }}</p>
+    </div>
+    <div class="container p-8">
+        <h2 class="text-2xl font-bold">Stack</h2>
+        <ul>
+            {% for tool in stack %}
+                <li class="text-xl text-blue-400 list-disc">{{ tool }}</li>
+            {% empty %}
+                <li class="text-xl text-blue-400 list-disc">No hay herramientas</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+
+</html>
